@@ -1,0 +1,23 @@
+services:
+  microgeracao:
+    build: .
+    container_name: microgeracao-solar
+    ports:
+      - "8501:8501"
+    volumes:
+      - microgeracao_data:/data
+      # Código local → container (reinicie após editar: docker compose restart)
+      - ./app:/app
+    restart: unless-stopped
+    environment:
+      - TZ=America/Recife
+      # false = app aberto (sem tela de senha); true = exige senha do dia
+      - MICROGERACAO_REQUIRE_AUTH=false
+      # Senha para apagar todos os dados (Administração / Carregar relatório)
+      - ADMIN_PASSWORD=sua-senha-admin-aqui
+      # Opcional: senha fixa em vez de vera+DDMMAA (só se REQUIRE_AUTH=true):
+      # - MICROGERACAO_MASTER_KEY=sua-senha-fixa
+
+volumes:
+  microgeracao_data:
+    driver: local

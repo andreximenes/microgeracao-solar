@@ -1,0 +1,5 @@
+streamlit==1.35.0
+extra-streamlit-components==0.1.71
+pdfplumber==0.11.1
+pandas==2.2.2
+plotly==5.22.0
