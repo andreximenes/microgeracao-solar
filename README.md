@@ -173,21 +173,36 @@ Após entrar, o navegador pode lembrar a sessão até 23:59 (se login estiver at
 
 ## Deploy no Easypanel
 
-1. Crie um app a partir do repositório Git (ou upload da pasta).
-2. **Build:** Dockerfile na raiz do projeto.
-3. **Porta:** `8501` (HTTP).
-4. **Volume persistente:** monte em `/data`  
+Repositório: [github.com/andreximenes/microgeracao-solar](https://github.com/andreximenes/microgeracao-solar)
+
+1. Crie um app **App → Git** apontando para o repositório acima, branch `main`.
+2. **Build:** Dockerfile na raiz (não precisa comando de start extra — o `ENTRYPOINT` já sobe o Streamlit).
+3. **Porta HTTP do app:** `8501` (deve ser a mesma que o container escuta).
+4. **Start command:** deixe **vazio** (use o ENTRYPOINT da imagem). Se preencher algo no painel, sobrescreve o Dockerfile e o serviço pode não subir.
+5. **Volume persistente:** monte em `/data`  
    - Banco: `/data/microgeracao.db`  
    - Sessões de login: `/data/sessions/`  
-5. **Environment** — exemplo mínimo:
+6. **Environment** — exemplo mínimo:
 
 ```env
 TZ=America/Recife
 MICROGERACAO_REQUIRE_AUTH=false
 ADMIN_PASSWORD=sua-senha-admin
+PORT=8501
 ```
 
-6. Faça deploy e acesse a URL gerada pelo Easypanel.
+7. Redeploy. Nos logs deve aparecer algo como `You can now view your Streamlit app in your browser`.
+
+### Serviço não inicia no Easypanel
+
+| Verificação | Valor correto |
+|-------------|----------------|
+| Porta exposta no painel | `8501` |
+| `PORT` (env) | `8501` (ou omita — padrão da imagem) |
+| Start command | vazio |
+| Logs do container | sem `curl: not found` (healthcheck antigo removido) |
+
+O Dockerfile **não precisa** de serviço tipo systemd: o processo principal do container **é** o `streamlit run` (via `docker-entrypoint.sh`).
 
 ### Migrar dados do computador local para o Easypanel
 
