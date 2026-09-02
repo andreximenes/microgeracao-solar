@@ -305,3 +305,9 @@ microgeracao/
 - **Consumo (13 meses):** tabela histórica por código de cliente  
 - **Geração:** energia injetada no mês, saldo anterior e acumulado  
 - **Crédito acumulado:** seção *RESUMO DO SALDO DE CRÉDITO POR UNIDADE* (saldo atual de cada unidade consumidora)
+
+## Deploy
+
+Implantado pelo Coolify em `coolify.alxit.com.br`, projeto `alxit`, na contabo2.
+Push na `main` reimplanta sozinho, via webhook do GitHub. O banco SQLite fica no
+volume persistente montado em `/data`, então sobrevive aos redeploys.
